@@ -755,3 +755,21 @@ h2{ font-size: 1.35rem; margin: 0 0 10px; }
   50%  { transform: translateX(8px) scale(1.08); opacity: 1; }
   100% { transform: translateX(0) scale(1); opacity: 0.9; }
 }
+/* Sketched green wave over the top-left corner of the profile photo */
+.avatar-wrap{ position:relative; width:140px; height:140px; }
+.avatar-wrap .avatar{ margin:0; }
+.avatar-wave{
+  position:absolute; top:-24px; left:-30px; width:86px; height:auto;
+  z-index:101; pointer-events:none; overflow:visible;
+}
+.avatar-wave path{
+  fill:none; stroke:var(--accent); stroke-width:3px;
+  stroke-linecap:round; stroke-linejoin:round;
+  vector-effect:non-scaling-stroke; /* match the 3px heading underline */
+}
+.avatar-wave path + path{ stroke-width:1px; opacity:0.4; } /* match the 1px faint underline */
+@media (max-width: 700px){
+  .avatar-wrap{ width:90px; height:90px; margin:0 auto 8px auto; }
+  .avatar-wrap .avatar{ margin:0; }
+  .avatar-wave{ top:-16px; left:-20px; width:58px; }
+}
