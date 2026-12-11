@@ -151,19 +151,9 @@ a:hover{ text-decoration:underline; }
   font-weight:700;
   display:inline-block;
   color:#ff4da6; /* pink arrow */
-  transform:translateX(2px);
-  transition: transform .18s ease, opacity .18s ease;
-  animation: arrow-pulse 1.6s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
-.nav-lab:hover .arrow{ transform: translateX(8px) scale(1.05); }
 
-@keyframes arrow-pulse{
-  0%{ transform: translateX(0) scale(1); opacity:0.9 }
-  50%{ transform: translateX(6px) scale(1.08); opacity:1 }
-  100%{ transform: translateX(0) scale(1); opacity:0.9 }
-}
 .nav-lab.nav-cta:hover{ background:var(--card); border-color:var(--border) }
 
 .nav a{
@@ -746,14 +736,6 @@ h2{ font-size: 1.35rem; margin: 0 0 10px; }
   display: inline-block;
   color: #2f6f4e; /* pink */
   margin-left: 2px;
-  transition: transform 0.18s, opacity 0.18s;
-  animation: arrow-pulse 1.6s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-@keyframes arrow-pulse {
-  0%   { transform: translateX(0) scale(1); opacity: 0.9; }
-  50%  { transform: translateX(8px) scale(1.08); opacity: 1; }
-  100% { transform: translateX(0) scale(1); opacity: 0.9; }
 }
 /* Sketched green wave over the top-left corner of the profile photo */
 .avatar-wrap{ position:relative; width:140px; height:140px; }
@@ -777,3 +759,24 @@ h2{ font-size: 1.35rem; margin: 0 0 10px; }
 /* Publication links: small link icon followed by the DOI */
 a.doi{ display:inline-flex; align-items:center; gap:4px; font-size:0.88em; word-break:break-all; }
 .doi-icon{ width:0.95em; height:0.95em; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+/* Lab logo: next to the lab link in the top-right nav, and beside the title on the lab page */
+.nav-lab.has-logo{ flex-direction:row; align-items:center; gap:10px; }
+.nav-lab-text{ display:flex; flex-direction:column; line-height:1.1; }
+.nav-lab-logo{ width:36px; height:36px; flex:none; }
+.hero.lab-hero{ grid-template-columns:170px 1fr; align-items:start; column-gap:12px; }
+.hero-media{ position:relative; width:170px; }
+.hero-photo{
+  position:relative; z-index:101; width:170px; margin:8px 0 0 0;
+}
+.hero-photo img{
+  display:block; width:100%; height:128px; object-fit:cover;
+  border-radius:8px;
+  box-shadow:0 3px 10px rgba(0,0,0,.18);
+}
+@media (max-width: 700px){
+  .hero.lab-hero{ grid-template-columns:1fr; }
+  .hero-media{ width:160px; margin:0 auto 8px auto; }
+  .hero-photo{ width:160px; margin:0 auto; }
+  .hero-photo img{ height:118px; }
+}
